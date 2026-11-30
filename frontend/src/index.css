@@ -1,0 +1,65 @@
+@import "tailwindcss";
+
+@theme {
+  /* High-contrast RAG color palette */
+  --color-rag-primary: 30 64 175;        /* indigo-700 - strong brand */
+  --color-rag-primary-dark: 36 72 156;   /* indigo-800 */
+  --color-rag-primary-bg: 232 236 253;   /* light indigo tint */
+  --color-rag-surface: 255 255 255;      /* pure white */
+  --color-rag-bg: 241 245 249;           /* slate-100 background */
+  --color-rag-border: 203 213 225;       /* slate-300 strong borders */
+  --color-rag-text: 15 23 42;            /* slate-900 near-black text */
+  --color-rag-text-muted: 71 85 105;     /* slate-500 secondary text */
+  --color-rag-accent: 16 185 129;        /* emerald-500 success */
+  --color-rag-warning: 217 119 6;        /* amber-600 warning */
+  --color-rag-error: 185 28 28;          /* red-700 error */
+
+  /* Sharp radius - minimal rounding */
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 8px;
+
+  /* Crisp shadows - hard separation, no blur */
+  --shadow-card: 0 1px 0 0 rgba(15, 23, 42, 0.08);
+  --shadow-hover: 0 4px 6px -1px rgba(15, 23, 42, 0.1), 0 2px 4px -1px rgba(15, 23, 42, 0.06);
+  --shadow-header: 0 1px 0 0 rgba(15, 23, 42, 0.1);
+
+  /* Animations - quick, crisp transitions */
+  --animate-fade-in: fadeIn 0.15s ease-out forwards;
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(2px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+}
+
+/* Base */
+html { scroll-behavior: auto; }
+
+body {
+  @apply bg-slate-100 text-slate-900 antialiased;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+/* Sharp, crisp scrollbar */
+::-webkit-scrollbar { width: 10px; }
+::-webkit-scrollbar-track { background: #f1f5f9; }
+::-webkit-scrollbar-thumb { background: #cbd5e1; border: 2px solid #f1f5f9; border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+
+/* Typography utilities */
+.text-balance { text-wrap: balance; }
+
+/* Markdown prose - clean, high contrast */
+.prose { @apply text-slate-800 leading-relaxed; }
+.prose h1, .prose h2, .prose h3 { @apply text-slate-900 font-bold mb-3; }
+.prose h1 { @apply text-xl; }
+.prose h2 { @apply text-lg; }
+.prose h3 { @apply text-base; }
+.prose p { @apply mb-4; }
+.prose ul, .prose ol { @apply mb-4 pl-6 list-disc; }
+.prose code { @apply bg-slate-200 px-1.5 py-0.5 rounded-sm text-sm font-mono text-slate-700 border border-slate-300; }
+.prose pre { @apply bg-slate-900 text-slate-100 p-4 rounded-sm overflow-x-auto mb-4 text-sm border border-slate-700; }
+.prose pre code { @apply bg-transparent p-0 text-inherit border-none; }
+.prose blockquote { @apply border-l-4 border-indigo-700 pl-4 italic text-slate-600 mb-4 bg-slate-50; }
+.prose a { @apply text-indigo-700 underline underline-offset-2 hover:text-indigo-900; }
